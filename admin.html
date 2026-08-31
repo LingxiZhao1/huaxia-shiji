@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>华夏食集 · 订单后台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="order-config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="admin-brand" href="./" aria-label="返回点菜首页"><span>华</span><div><strong>华夏食集</strong><small>HUAXIA ORDER DESK</small></div></a>
+      <a class="back-link" href="./"><i data-lucide="arrow-left" aria-hidden="true"></i> 返回点菜页</a>
+    </header>
+
+    <main>
+      <section class="login-panel" id="login-panel">
+        <p class="eyebrow">店内专用</p>
+        <h1>订单管理后台</h1>
+        <p>输入后台密码，查看顾客刚刚提交的订单。</p>
+        <form id="login-form">
+          <label for="admin-password">后台密码</label>
+          <div class="password-row"><input id="admin-password" type="password" required autocomplete="current-password" placeholder="请输入后台密码" /><button type="submit">进入后台</button></div>
+          <p class="form-error" id="login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dashboard-heading">
+          <div><p class="eyebrow">实时订单</p><h1>今日接单台</h1><p id="last-updated">尚未刷新</p></div>
+          <div class="heading-actions"><button class="secondary-button" id="refresh-orders" type="button"><i data-lucide="refresh-cw" aria-hidden="true"></i> 刷新订单</button><button class="text-button" id="logout" type="button">退出</button></div>
+        </div>
+
+        <div class="summary-grid" aria-label="订单概况">
+          <article><span>全部订单</span><strong id="count-all">0</strong></article>
+          <article><span>新订单</span><strong id="count-new">0</strong></article>
+          <article><span>制作中</span><strong id="count-preparing">0</strong></article>
+          <article><span>已完成</span><strong id="count-completed">0</strong></article>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="按状态筛选">
+          <button class="active" type="button" data-filter="all">全部</button>
+          <button type="button" data-filter="new">新订单</button>
+          <button type="button" data-filter="preparing">制作中</button>
+          <button type="button" data-filter="completed">已完成</button>
+          <button type="button" data-filter="cancelled">已取消</button>
+        </div>
+
+        <p class="dashboard-message" id="dashboard-message" role="status"></p>
+        <div class="orders-list" id="orders-list"></div>
+        <div class="empty-orders" id="empty-orders" hidden><i data-lucide="clipboard-list" aria-hidden="true"></i><strong>暂时没有订单</strong><p>顾客提交后会显示在这里，点“刷新订单”即可更新。</p></div>
+      </section>
+    </main>
+  </body>
+</html>

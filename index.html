@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="华夏食集——汇集中国八方风味的在线点菜网站" />
+    <title>华夏食集 · 一席中国味</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="recipes.js" defer></script>
+    <script src="regional-recipes.js" defer></script>
+    <script src="order-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ink-cloud ink-cloud-one" aria-hidden="true"></div>
+    <div class="ink-cloud ink-cloud-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="华夏食集首页">
+        <span class="brand-seal">华</span>
+        <span class="brand-copy">
+          <strong>华夏食集</strong>
+          <small>一席中国味</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#menu">寻味菜单</a>
+        <a href="#regional">八方风味</a>
+        <a href="#story">食集故事</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="location-button" type="button" title="切换门店">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <span>上海 · 静安店</span>
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+        <button class="cart-button" id="open-cart" type="button" aria-label="打开购物车" title="购物车">
+          <i data-lucide="shopping-bag" aria-hidden="true"></i>
+          <span>已选菜单</span>
+          <b id="cart-count">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 今日鲜做 · 湘味偏爱 <span></span></p>
+          <h1>一席之间，<br /><em>尝遍中国。</em></h1>
+          <p class="hero-intro">以湖南人的胃口为底色，主打咸鲜、香辣与下饭镬气。精选百道地方风味，加重湘、徽、赣、川四地好味。</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#menu">开始点菜 <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <button class="text-button" id="chef-recommend" type="button">不知道吃什么？主厨替你选 <i data-lucide="sparkles" aria-hidden="true"></i></button>
+          </div>
+          <div class="service-note">
+            <span class="status-dot"></span>
+            <span>本店营业中</span>
+            <span class="divider"></span>
+            <span>预计 30–45 分钟送达</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="中华菜肴拼图">
+          <div class="hero-photo hero-photo-main">
+            <img src="assets/images/chinese-feast.jpg" alt="丰盛的中式菜肴" />
+          </div>
+          <div class="hero-photo hero-photo-top">
+            <img src="assets/images/peking-duck.jpg" alt="北京烤鸭" />
+          </div>
+          <div class="hero-photo hero-photo-bottom">
+            <img src="assets/images/xiaolongbao.jpg" alt="小笼包" />
+          </div>
+          <div class="hero-seal" aria-hidden="true">四<br />时<br />有<br />味</div>
+          <div class="steam steam-one" aria-hidden="true"></div>
+          <div class="steam steam-two" aria-hidden="true"></div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true"><span>向下寻味</span><b></b></div>
+      </section>
+
+      <section class="regional-strip" id="regional" aria-label="菜系特色">
+        <div><strong>川</strong><span>麻辣鲜香</span></div>
+        <div><strong>粤</strong><span>清鲜本味</span></div>
+        <div><strong>鲁</strong><span>咸鲜醇厚</span></div>
+        <div><strong>苏浙</strong><span>温润雅致</span></div>
+        <div><strong>湘</strong><span>香辣浓郁</span></div>
+        <div><strong>闽</strong><span>山海相融</span></div>
+        <div><strong>徽</strong><span>火功独到</span></div>
+        <div><strong>京</strong><span>古都风味</span></div>
+      </section>
+
+      <section class="menu-section" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow dark"><span></span> 本店菜单</p>
+            <h2>今天，想吃哪一味？</h2>
+          </div>
+          <p>每一道菜都现点现做，图片仅供参考<br />实际出品以当日食材为准</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="按菜系筛选"></div>
+          <div class="toolbar-actions">
+            <label class="search-box">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input id="dish-search" type="search" placeholder="搜索菜名或口味" aria-label="搜索菜品" />
+              <kbd>/</kbd>
+            </label>
+            <button class="filter-button" id="veg-filter" type="button" aria-pressed="false">
+              <i data-lucide="leaf" aria-hidden="true"></i> 素食
+            </button>
+            <label class="sort-select">
+              <span class="sr-only">排序方式</span>
+              <select id="sort-menu" aria-label="菜品排序">
+                <option value="recommended">主厨推荐</option>
+                <option value="price-low">价格从低到高</option>
+                <option value="price-high">价格从高到低</option>
+                <option value="spicy">辣度从高到低</option>
+              </select>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </label>
+          </div>
+        </div>
+
+        <div class="result-summary">
+          <p><span id="result-label">全部菜品</span><small id="result-count">100 道</small></p>
+          <div class="result-tools"><span class="preference-chip"><i data-lucide="badge-check" aria-hidden="true"></i> 湖南口味 · 咸香优先</span><div class="legend"><span><i class="pepper mild"></i>微辣</span><span><i class="pepper medium"></i>中辣</span><span><i class="pepper hot"></i>重辣</span></div></div>
+        </div>
+
+        <div class="dish-grid" id="dish-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span>空</span>
+          <h3>没有找到这道味道</h3>
+          <p>换个关键词，或者看看其他菜系吧。</p>
+          <button type="button" id="reset-filters">查看全部菜品</button>
+        </div>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-image"><img src="assets/images/hot-pot.jpg" alt="热气腾腾的中式锅物" /></div>
+        <div class="story-copy">
+          <p class="eyebrow dark"><span></span> 食集故事</p>
+          <h2>四方食事，<br />不过一碗人间烟火。</h2>
+          <p>我们走访各地寻味，把地域风土与家常记忆带到同一张餐桌。少一点繁复，多一点真味；用当季食材，认真对待每一餐。</p>
+          <dl>
+            <div><dt>8</dt><dd>大地域风味</dd></div>
+            <div><dt>100</dt><dd>道当家菜</dd></div>
+            <div><dt>100%</dt><dd>当日鲜做</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brand-seal">华</span>
+        <div><strong>华夏食集</strong><p>好好吃饭，日日是好日。</p></div>
+      </div>
+      <div class="footer-info">
+        <p>营业时间：11:00–22:00</p>
+        <p>上海市静安区食集里 8 号</p>
+        <p>服务热线：400-808-2026</p>
+      </div>
+      <p class="copyright">© 2026 华夏食集 · 菜品图片来自 Pexels</p>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="购物车">
+      <div class="drawer-header">
+        <div><p class="eyebrow dark"><span></span> 已选菜单</p><h2>这一席，很合胃口</h2></div>
+        <button class="icon-button" id="close-cart" type="button" aria-label="关闭购物车" title="关闭"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">
+        <span><i data-lucide="utensils" aria-hidden="true"></i></span>
+        <h3>还没开始点菜</h3>
+        <p>从八方风味里，挑几道喜欢的吧。</p>
+        <button type="button" id="go-order">去逛菜单</button>
+      </div>
+      <div class="cart-summary" id="cart-summary" hidden>
+        <div><span>菜品小计</span><b id="cart-subtotal">¥0</b></div>
+        <div><span>配送费</span><b id="cart-delivery-fee">¥6</b></div>
+        <p>满 ¥168 免配送费</p>
+        <div class="cart-total"><span>合计</span><strong id="cart-total">¥0</strong></div>
+        <button class="checkout-button" id="checkout-button" type="button">确认菜单 · 去下单 <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </aside>
+
+    <dialog class="dish-dialog" id="dish-dialog">
+      <button class="dialog-close icon-button" id="close-dish-dialog" type="button" aria-label="关闭菜品详情" title="关闭"><i data-lucide="x" aria-hidden="true"></i></button>
+      <div id="dish-dialog-content"></div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkout-dialog">
+      <form id="checkout-form" method="dialog">
+        <div class="dialog-heading">
+          <p class="eyebrow dark"><span></span> 确认订单</p>
+          <h2>留个称呼，马上开席</h2>
+          <button class="icon-button" id="close-checkout" type="button" aria-label="关闭结算窗口" title="关闭"><i data-lucide="x" aria-hidden="true"></i></button>
+        </div>
+        <div class="service-switch" role="group" aria-label="用餐方式">
+          <button class="active" type="button" data-service="delivery"><i data-lucide="bike" aria-hidden="true"></i> 外送到家</button>
+          <button type="button" data-service="dine-in"><i data-lucide="armchair" aria-hidden="true"></i> 到店用餐</button>
+        </div>
+        <div class="form-grid">
+          <label>您的称呼<input name="name" required placeholder="怎么称呼您" /></label>
+          <label>联系电话<input name="phone" required inputmode="tel" placeholder="用于接收订单信息" /></label>
+          <label class="full" id="address-field">配送地址<input name="address" required placeholder="街道、门牌号与房间号" /></label>
+          <label class="full">口味备注<textarea name="note" rows="3" placeholder="例如：少盐、不要香菜、餐具数量"></textarea></label>
+          <label class="website-field" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="checkout-total"><span>订单合计</span><strong id="checkout-total">¥0</strong></div>
+        <p class="checkout-feedback" id="checkout-feedback" role="alert" aria-live="polite"></p>
+        <button class="checkout-button" id="submit-order" type="submit">提交订单 <i data-lucide="check" aria-hidden="true"></i></button>
+        <p class="privacy-note"><i data-lucide="shield-check" aria-hidden="true"></i> 联系方式仅用于本次备餐与配送，订单由加密连接提交。</p>
+      </form>
+    </dialog>
+
+    <div class="order-success" id="order-success" role="status" aria-live="polite">
+      <span><i data-lucide="check" aria-hidden="true"></i></span>
+      <div><strong>下单成功，后厨已接单</strong><p id="success-message">预计 30–45 分钟送达</p></div>
+    </div>
+
+    <button class="mobile-cart" id="mobile-cart" type="button" aria-label="打开购物车" hidden>
+      <span><i data-lucide="shopping-bag" aria-hidden="true"></i><b id="mobile-cart-count">0</b></span>
+      <strong id="mobile-cart-total">¥0</strong>
+      <em>查看已选</em>
+    </button>
+  </body>
+</html>
